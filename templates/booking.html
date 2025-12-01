@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Booking | Alley-Stays{% endblock %}
+
+{% block content %}
+
+<!-- Search Section Start -->
+<div id="search" style="background: #f2f2f2;">
+    <div class="container">
+        <div class="form-row">
+
+            <div class="control-group col-md-3">
+                <label>Check-In</label>
+                <div class="form-group">
+                    <div class="input-group date" id="date-3" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input"
+                               data-target="#date-3"/>
+                        <div class="input-group-append" data-target="#date-3" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group col-md-3">
+                <label>Check-Out</label>
+                <div class="form-group">
+                    <div class="input-group date" id="date-4" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input"
+                               data-target="#date-4"/>
+                        <div class="input-group-append" data-target="#date-4" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group col-md-3">
+                <div class="form-row">
+                    <div class="control-group col-md-6">
+                        <label>Adult</label>
+                        <select class="custom-select">
+                            {% for i in range(0, 11) %}
+                                <option value="{{ i }}">{{ i }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="control-group col-md-6">
+                        <label>Kid</label>
+                        <select class="custom-select">
+                            {% for i in range(0, 11) %}
+                                <option value="{{ i }}">{{ i }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group col-md-3">
+                <button class="btn btn-block">Search</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Search Section End -->
+
+
+
+<!-- Booking Section Start -->
+<div id="booking">
+    <div class="container">
+
+        <div class="section-header">
+            <h2>Room Booking</h2>
+            <p>
+                Place a booking to one of our luxurious hotels.
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+
+                <div class="booking-form">
+
+                    <div id="success"></div>
+
+                    <form action="{{ url_for('booking') }}" method="POST" id="bookingForm">
+
+    <div class="form-row">
+        <div class="control-group col-sm-6">
+            <label>First Name</label>
+            <input type="text" class="form-control" name="fname" placeholder="E.g. John" required />
+        </div>
+
+        <div class="control-group col-sm-6">
+            <label>Last Name</label>
+            <input type="text" class="form-control" name="lname" placeholder="E.g. Sina" required />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="control-group col-sm-6">
+            <label>Mobile</label>
+            <input type="text" class="form-control" name="mobile" placeholder="E.g. +1 234 567 8900" required />
+        </div>
+
+        <div class="control-group col-sm-6">
+            <label>Email</label>
+            <input type="email" class="form-control" name="email" placeholder="E.g. email@example.com" required />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="control-group col-sm-6">
+            <label>Check-In</label>
+            <input type="text" class="form-control datetimepicker-input" id="date-1" data-toggle="datetimepicker"
+                   data-target="#date-1" name="checkin" placeholder="MM/DD/YYYY" required />
+        </div>
+
+        <div class="control-group col-sm-6">
+            <label>Check-Out</label>
+            <input type="text" class="form-control datetimepicker-input" id="date-2" data-toggle="datetimepicker"
+                   data-target="#date-2" name="checkout" placeholder="MM/DD/YYYY" required />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="control-group col-sm-6">
+            <label>Adult</label>
+            <select class="custom-select" name="adult" required>
+                {% for i in range(0, 11) %}
+                <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="control-group col-sm-6">
+            <label>Kid</label>
+            <select class="custom-select" name="kid" required>
+                {% for i in range(0, 11) %}
+                <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label>Special Request</label>
+        <input type="text" class="form-control" name="request" placeholder="E.g. Extra pillows, late check-in" />
+    </div>
+
+    <div class="button">
+        <button type="submit" id="bookingButton">Book Now</button>
+    </div>
+
+</form>
+
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- Booking Section End -->
+
+{% endblock %}

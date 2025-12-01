@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Alley-Stays{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin: 50px auto;">
+
+    <!-- HEADER -->
+    <div class="section-header">
+        <h2>Admin Dashboard</h2>
+        <p>System Overview & Management</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="contact-form" style="text-align:center; padding:25px;">
+                <h4>Total Users</h4>
+                <h1 style="font-size:40px; margin-top:10px;">{{ total_users }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="contact-form" style="text-align:center; padding:25px;">
+                <h4>Total Rooms</h4>
+                <h1 style="font-size:40px; margin-top:10px;">{{ total_rooms }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="contact-form" style="text-align:center; padding:25px;">
+                <h4>Total Bookings</h4>
+                <h1 style="font-size:40px; margin-top:10px;">{{ total_bookings }}</h1>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- RECENT BOOKINGS -->
+    <div class="section-header">
+        <h3>Recent Bookings</h3>
+    </div>
+
+    {% if recent_bookings %}
+        <ul style="font-size:16px; line-height:28px;">
+        {% for b in recent_bookings %}
+            <li>
+                <strong>{{ b.fname }} {{ b.lname }}</strong> — {{ b.checkin }} to {{ b.checkout }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No recent bookings.</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- MANAGEMENT BUTTONS -->
+    <div class="section-header">
+        <h2>Management</h2>
+        <p>Bookings • Rooms • Users</p>
+    </div>
+
+    <div class="row">
+
+        <!-- ALL BOOKINGS -->
+        <div class="col-md-4">
+            <div class="contact-form" style="padding:20px; text-align:center;">
+                <h4>Manage Bookings</h4>
+                <small>View & cancel customer bookings</small><br><br>
+                <a href="{{ url_for('admin_bookings') }}" class="btn btn-primary btn-block">
+                    View All Bookings
+                </a>
+            </div>
+        </div>
+
+        <!-- ADD ROOM -->
+        <div class="col-md-4">
+            <div class="contact-form" style="padding:20px; text-align:center;">
+                <h4>Add Room</h4>
+                <small>Create new room listings</small><br><br>
+                <a href="{{ url_for('add_room') }}" class="btn btn-success btn-block">
+                    Add New Room
+                </a>
+            </div>
+        </div>
+
+        <!-- VIEW/EDIT ROOMS -->
+        <div class="col-md-4">
+            <div class="contact-form" style="padding:20px; text-align:center;">
+                <h4>Manage Rooms</h4>
+                <small>Edit or delete rooms</small><br><br>
+                <a href="{{ url_for('view_rooms') }}" class="btn btn-warning btn-block">
+                    View / Edit Rooms
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- LOGOUT -->
+    <div class="text-center" style="margin-top: 30px;">
+        <a class="btn btn-danger" href="{{ url_for('admin_logout') }}">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

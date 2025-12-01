@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Edit Room - Admin{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin-top: 40px; margin-bottom: 40px;">
+
+    <div class="section-header">
+        <h2>Edit Room</h2>
+        <p>Modify the room details below.</p>
+    </div>
+
+    <div class="contact-form">
+        <form action="{{ url_for('edit_room', room_id=room.id) }}" method="POST" enctype="multipart/form-data">
+
+            <div class="form-row">
+                <div class="control-group col-sm-6">
+                    <label>Room Name</label>
+                    <input type="text" class="form-control" name="name" value="{{ room.name }}" required>
+                </div>
+
+                <div class="control-group col-sm-6">
+                    <label>Price per Night (R)</label>
+                    <input type="number" class="form-control" name="price" value="{{ room.price }}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="control-group col-sm-6">
+                    <label>Size</label>
+                    <input type="text" class="form-control" name="size" value="{{ room.size }}" required>
+                </div>
+
+                <div class="control-group col-sm-6">
+                    <label>Beds</label>
+                    <input type="text" class="form-control" name="beds" value="{{ room.beds }}" required>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Description</label>
+                <textarea class="form-control" name="description" rows="4" required>{{ room.description }}</textarea>
+            </div>
+
+            <div class="control-group">
+                <label>Current Image</label><br>
+                <img src="{{ url_for('static', filename='uploads/' ~ room.image) }}" style="max-width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>Upload New Image (optional)</label>
+                <input type="file" class="form-control" name="image" accept="image/*">
+            </div>
+
+            <div class="button">
+                <button type="submit">Save Changes</button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

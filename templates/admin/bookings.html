@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings - Alley-Stays{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin-top:50px; margin-bottom:50px;">
+
+    <div class="section-header">
+        <h2>All Bookings</h2>
+        <p>Manage customer reservations</p>
+    </div>
+
+    {% if bookings %}
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Adults</th>
+                <th>Kids</th>
+                <th>Request</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.fname }} {{ b.lname }}</td>
+                <td>{{ b.room_name }}</td>
+                <td>{{ b.checkin }}</td>
+                <td>{{ b.checkout }}</td>
+                <td>{{ b.adult }}</td>
+                <td>{{ b.kid }}</td>
+                <td>{{ b.special_request }}</td>
+
+                <td>
+                    <a href="{{ url_for('admin_cancel_booking', booking_id=b.id) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Cancel this booking?');">
+                        Cancel
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    {% else %}
+    <p>No bookings found.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

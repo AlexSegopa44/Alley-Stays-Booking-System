@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin-top:50px; margin-bottom:50px;">
+
+    <div class="section-header">
+        <h2>Payment for Booking #{{ booking.id }}</h2>
+        <p>Please confirm your payment to complete the booking.</p>
+    </div>
+
+    <div class="contact-form">
+        <p><strong>Name:</strong> {{ booking.fname }} {{ booking.lname }}</p>
+        <p><strong>Check-in:</strong> {{ booking.checkin }}</p>
+        <p><strong>Check-out:</strong> {{ booking.checkout }}</p>
+        <p><strong>Total:</strong> R {{ booking.total_price if booking.total_price else 'To Be Calculated' }}</p>
+
+        <form method="POST">
+            <button class="btn btn-success btn-block">Pay Now</button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

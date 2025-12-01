@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Alley-Stays{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+
+    <div class="section-header">
+        <h2>Welcome, {{ user.full_name }}</h2>
+        <p>Your account & bookings overview</p>
+    </div>
+
+    <!-- USER DETAILS -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="contact-form">
+                <h4>Your Information</h4>
+                <p><strong>Full Name:</strong> {{ user.full_name }}</p>
+                <p><strong>Username:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- BOOKINGS -->
+    <div class="section-header">
+        <h3>Your Bookings</h3>
+    </div>
+
+    {% if bookings %}
+    <div class="row">
+        {% for b in bookings %}
+        <div class="col-md-12 room">
+            <div class="row">
+
+                <!-- LEFT DETAILS -->
+                <div class="col-md-6">
+                    <h4>{{ b.fname }} {{ b.lname }}</h4>
+                    <p><strong>Check-in:</strong> {{ b.checkin }}</p>
+                    <p><strong>Check-out:</strong> {{ b.checkout }}</p>
+                    <p><strong>Adults:</strong> {{ b.adult }}</p>
+                    <p><strong>Kids:</strong> {{ b.kid }}</p>
+
+                    <p><strong>Status:</strong>
+                        {% if b.payment_status == 'paid' %}
+                            <span class="badge badge-success">Paid</span>
+                        {% else %}
+                            <span class="badge badge-warning">Unpaid</span>
+                        {% endif %}
+                    </p>
+
+                    <!-- ACTION BUTTONS -->
+                    {% if b.payment_status == 'paid' %}
+                        <a href="{{ url_for('cancel_booking', booking_id=b.id) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to cancel this booking?');">
+                            Cancel Booking
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('payment_page', booking_id=b.id) }}"
+                           class="btn btn-primary btn-sm">
+                            Pay Now
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- RIGHT DETAILS -->
+                <div class="col-md-6">
+                    <p><strong>Special Request:</strong></p>
+                    <p>{{ b.special_request }}</p>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <p>You have no bookings yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

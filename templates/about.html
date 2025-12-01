@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}About Us - Loft City{% endblock %}
+
+{% block content %}
+
+<!-- About Section Start -->
+<div id="about">
+    <div class="container">
+
+        <div class="section-header">
+            <h2>About Alley-Stays</h2>
+            <p>
+                Situated in the heart of Johannesburg, Alley Stays is more than just a place to sleep; it’s an urban sanctuary designed for discerning travelers, business professionals, and those seeking an authentic Jo'burg experience.
+                We blend the vibrant energy and cultural dynamism of our location with the comfort, privacy, and independence of self-catering accommodation.
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 img-cols">
+                <div class="img-col">
+                    <img class="img-fluid" src="{{ url_for('static', filename='img/about/about-1.jpg') }}">
+                </div>
+            </div>
+
+            <div class="col-md-6 content-cols">
+                <div class="content-col">
+                    <h3>Our Vision</h3>
+                    <p>
+                        Our vision is to become Johannesburg’s premier urban retreat provider, recognized for seamlessly blending the independence of apartment living with exceptional hospitality services, creating a home-away-from-home experience for every guest.
+                    </p>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 img-cols d-block d-md-none">
+                <div class="img-col">
+                    <img class="img-fluid" src="{{ url_for('static', filename='img/about/about-2.jpg') }}">
+                </div>
+            </div>
+
+            <div class="col-md-6 content-cols">
+                <div class="content-col">
+                    <h3>Our Accomodations</h3>
+                    <p>
+                        Every room is designed with contemporary furnishings and equipped with thoughtful amenities to ensure your absolute comfort: a fully functional kitchen, refreshing bathtub and shower options, adjustable air conditioning, high-speed Wi-Fi, a minibar, and comprehensive entertainment options.
+                    </p>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 img-cols d-none d-md-block">
+                <div class="img-col">
+                    <img class="img-fluid" src="{{ url_for('static', filename='img/about/about-2.jpg') }}">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 img-cols">
+                <div class="img-col">
+                    <img class="img-fluid" src="{{ url_for('static', filename='img/about/about-3.jpg') }}">
+                </div>
+            </div>
+
+            <div class="col-md-6 content-cols">
+                <div class="content-col">
+                    <h3>Our Commitment</h3>
+                    <p>
+                        We pride ourselves on personalized service. Our dedicated team is available 24/7 to assist with anything you need, from securing transport to providing insider tips on exploring Johannesburg’s top attractions.
+                    </p>
+                    <a href="#">Learn More</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- About Section End -->
+
+{% endblock %}
